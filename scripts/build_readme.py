@@ -26,6 +26,14 @@ excl = "\n".join(row(d) for d in data if d["status"] == "exclude")
 
 ⚠️ 評価に使う ja-terminal-bench-2-1（Terminal-Bench 2.1 の日本語版）の課題を含むデータは学習に入れない。
 
+## 「形式」の列の意味
+
+| 形式 | 中身 |
+|---|---|
+| terminal | 端末でコマンドを打って課題を解く記録（Terminal-Bench と同じ形。評価の課題にいちばん近い） |
+| swe | software engineering の略。実在の GitHub リポジトリの不具合の報告（issue）を受けて、コードを直してテストに合格させる記録（SWE-bench と同じ形） |
+| chat | 人がコーディングエージェントと対話したセッションの記録 |
+
 ## 候補
 
 {hdr}
