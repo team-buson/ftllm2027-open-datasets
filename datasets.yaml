@@ -1,0 +1,98 @@
+# データセットの一覧の正本。README.md はここから scripts/build_readme.py で作る（手で README を直さない）。
+# 追加のしかた＝CONTRIBUTING.md
+#
+# 項目
+#   id:        Hugging Face の名前（owner/name）。HF に無いものは name と url を書く
+#   status:    candidate（候補）／ exclude（学習に入れない）
+#   size:      件数（出典を source に書く）
+#   format:    terminal（端末操作）／ swe（リポジトリの修正）／ chat（会話の記録）など
+#   license, language, gated: scripts/fetch_hf_meta.py が HF の API から埋める。手で書いたら meta_checked を空にする
+#   notes:     注意点
+datasets:
+- id: nvidia/Nemotron-Terminal-Corpus
+  status: candidate
+  format: terminal
+  size: 合成課題 264,207 件＋既存データからの変換 226,313 件
+  source: arXiv:2602.21193 表5
+  notes: Qwen3-8B で Terminal-Bench 2.0 を 2.47→12.4。端末操作の形式に最も近い
+  license: cc-by-4.0
+  language: en
+  gated: 不要
+  meta_checked: '2026-12-11'
+- id: publicai-dev/Trajector-SWE-20K
+  status: candidate
+  format: swe
+  size: 20,000 セッション
+  source: データセットのカード（検索の要約）
+  notes: 推論のブロックをほぼ含まない（検索の要約）
+  license: odc-by
+  language: en, zh
+  gated: 手動の承認
+  meta_checked: '2026-12-11'
+- id: SALT-NLP/SWE-chat
+  status: candidate
+  format: chat
+  size: 記録 1,160 万件・700 以上のリポジトリ
+  source: arXiv:2604.20779
+  notes: 言語の一覧に日本語が入っている。日本語の件数は未確認
+  license: odc-by
+  language: en, ja, zh, ko, ru, pt
+  gated: 自動の承認
+  meta_checked: '2026-12-11'
+- id: zai-org/CC-Bench-trajectories
+  status: candidate
+  format: swe
+  size: 未確認
+  source: ''
+  notes: ''
+  license: mit
+  language: en, zh
+  gated: 不要
+  meta_checked: '2026-12-11'
+- id: Carter2024/CoderForge-Preview
+  status: candidate
+  format: swe
+  size: 51K の課題から生成
+  source: データセットのカード（検索の要約）
+  notes: ライセンスの記載なし。使う前に作者に確認
+  license: 記載なし
+  language: 記載なし
+  gated: 不要
+  meta_checked: '2026-12-11'
+- id: prometheus04/microagent-train-v2
+  status: candidate
+  format: terminal
+  size: 26,627 件・約 2.44 億トークン
+  source: データセットのカード（検索の要約）
+  notes: ライセンスが other。条件を確認
+  license: other
+  language: en
+  gated: 不要
+  meta_checked: '2026-12-11'
+- id: swdq/ja-agentic-code-creative
+  status: candidate
+  format: terminal
+  size: 訳したバグ修正 150・創作 199・RL 用課題 100 など
+  source: データセットのカード（検索の要約）
+  notes: 日本語で作られた唯一の候補。2026-12-11 に API が認証エラー（非公開か要ログイン）
+  license: 取得できず（HTTPError）
+  language: 取得できず（HTTPError）
+  gated: 取得できず（HTTPError）
+  meta_checked: '2026-12-11'
+- name: Open-SWE-Traces（NVIDIA）
+  url: https://arxiv.org/abs/2606.16038
+  status: candidate
+  format: swe
+  size: 207,489 件・9 つのプログラミング言語
+  source: arXiv:2606.16038
+  notes: データの置き場所は未確認
+- id: yoonholee/terminalbench-trajectories
+  status: exclude
+  format: terminal
+  size: 未確認
+  source: ''
+  notes: Terminal-Bench 2.0 の課題を解いたトラジェクトリ。評価の課題と重なるので学習に入れない
+  license: apache-2.0
+  language: 記載なし
+  gated: 不要
+  meta_checked: '2026-12-11'
